@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "j98vukj5Er8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\tanmo\\OneDrive\\Documents\\GitHub\\AI_Lab\\Smart Health Prediction Using Data Mining\\src\\TaskFlowSuite.Web\\TaskFlowSuite.Web.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\tanmo\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\11.0.0\\microsoft.aspnetcore.app.internal.assets.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

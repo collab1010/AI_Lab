@@ -1,0 +1,2 @@
+wwwroot\index.html
+C:\Users\tanmo\.nuget\packages\microsoft.aspnetcore.components.webview\11.0.0\build\blazor.modules.json

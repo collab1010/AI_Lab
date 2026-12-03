@@ -1,0 +1,44 @@
+@page "/"
+@inject TaskApiClient Api
+@inject AuthStateService AuthState
+@inject NavigationManager Nav
+
+<h2 style="margin-top:0;">Workspace Overview</h2>
+@if (loading) { <p>Loading metrics...</p> }
+else
+{
+    <div class="kpi-grid">
+        <div class="card"><div class="kpi-label">Total Tasks</div><div class="kpi-value">@summary.TotalTasks</div></div>
+        <div class="card"><div class="kpi-label">Completed</div><div class="kpi-value" style="color:var(--success);">@summary.CompletedTasks</div></div>
+        <div class="card"><div class="kpi-label">Pending</div><div class="kpi-value" style="color:var(--warning);">@summary.PendingTasks</div></div>
+        <div class="card"><div class="kpi-label">Completion Rate</div><div class="kpi-value" style="color:var(--accent);">@summary.CompletionRate%</div></div>
+    </div>
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="margin:0;">Recent Tasks</h3>
+            <a href="tasks" class="btn btn-primary" style="text-decoration:none;">Manage All Tasks</a>
+        </div>
+        <div class="task-list">
+            @foreach (var item in recentTasks.Take(5))
+            {
+                <TaskCard Task="item" OnToggle="ToggleTask" OnDelete="DeleteTask" />
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private DashboardSummaryDto summary = new();
+    private List<TaskItemDto> recentTasks = new();
+    private bool loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await AuthState.InitializeAsync();
+        if (!AuthState.IsAuthenticated) { Nav.NavigateTo("/login"); return; }
+        await LoadData();
+    }
+    private async Task LoadData() { loading = true; summary = await Api.GetDashboardAsync(); recentTasks = await Api.GetTasksAsync(); loading = false; }
+    private async Task ToggleTask(Guid id) { await Api.ToggleCompleteAsync(id); await LoadData(); }
+    private async Task DeleteTask(Guid id) { await Api.DeleteTaskAsync(id); await LoadData(); }
+}

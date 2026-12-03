@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\tanmo\\.nuget\\packages\\microsoft.aspnetcore.components.webview\\11.0.0\\build\\blazor.modules.json",
+      "PackagePath": "staticwebassets\\_framework\\blazor.modules.json"
+    },
+    {
+      "Id": "C:\\Users\\tanmo\\OneDrive\\Documents\\GitHub\\AI_Lab\\Smart Health Prediction Using Data Mining\\src\\TaskFlowSuite.Maui\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net11.0-android\\staticwebassets\\TaskFlowSuite.Maui.PackageAssets.json",
+      "PackagePath": "build\\TaskFlowSuite.Maui.PackageAssets.json"
+    },
+    {
+      "Id": "obj\\Debug\\net11.0-android\\staticwebassets\\msbuild.TaskFlowSuite.Maui.Microsoft.AspNetCore.StaticWebAssets.targets",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.targets"
+    },
+    {
+      "Id": "obj\\Debug\\net11.0-android\\staticwebassets\\msbuild.build.TaskFlowSuite.Maui.targets",
+      "PackagePath": "build\\TaskFlowSuite.Maui.targets"
+    },
+    {
+      "Id": "obj\\Debug\\net11.0-android\\staticwebassets\\msbuild.buildMultiTargeting.TaskFlowSuite.Maui.targets",
+      "PackagePath": "buildMultiTargeting\\TaskFlowSuite.Maui.targets"
+    },
+    {
+      "Id": "obj\\Debug\\net11.0-android\\staticwebassets\\msbuild.buildTransitive.TaskFlowSuite.Maui.targets",
+      "PackagePath": "buildTransitive\\TaskFlowSuite.Maui.targets"
+    }
+  ],
+  "ElementsToRemove": []
+}

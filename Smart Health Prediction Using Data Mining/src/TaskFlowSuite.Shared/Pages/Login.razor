@@ -1,0 +1,61 @@
+@page "/login"
+@inject TaskApiClient Api
+@inject AuthStateService AuthState
+@inject NavigationManager Nav
+
+<div class="card auth-card">
+    <h2 style="margin-top:0;">@(isRegister ? "Create Account" : "Sign In to TaskFlow")</h2>
+    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.25rem;">Shared .NET 11 + C# 15 UI across Web, Desktop & Mobile.</p>
+    @if (!string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <div class="alert-error">@errorMessage</div>
+    }
+    @if (isRegister)
+    {
+        <EditForm Model="registerModel" OnValidSubmit="HandleRegister">
+            <DataAnnotationsValidator />
+            <div class="form-group"><label>Full Name</label><InputText class="input" @bind-Value="registerModel.FullName" placeholder="Ada Lovelace" /></div>
+            <div class="form-group"><label>Email</label><InputText class="input" @bind-Value="registerModel.Email" placeholder="ada@taskflow.dev" /></div>
+            <div class="form-group"><label>Password</label><InputText type="password" class="input" @bind-Value="registerModel.Password" /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" disabled="@busy">@(busy ? "Creating account..." : "Register")</button>
+        </EditForm>
+    }
+    else
+    {
+        <EditForm Model="loginModel" OnValidSubmit="HandleLogin">
+            <DataAnnotationsValidator />
+            <div class="form-group"><label>Email</label><InputText class="input" @bind-Value="loginModel.Email" /></div>
+            <div class="form-group"><label>Password</label><InputText type="password" class="input" @bind-Value="loginModel.Password" /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" disabled="@busy">@(busy ? "Signing in..." : "Sign In")</button>
+        </EditForm>
+    }
+    <div style="margin-top:1rem; text-align:center; font-size:0.88rem;">
+        <button class="btn btn-ghost" style="width:100%;" @onclick="() => { isRegister = !isRegister; errorMessage = null; }">
+            @(isRegister ? "Already have an account? Sign In" : "Need an account? Register")
+        </button>
+    </div>
+</div>
+
+@code {
+    private LoginRequest loginModel = new();
+    private RegisterRequest registerModel = new();
+    private bool isRegister;
+    private bool busy;
+    private string? errorMessage;
+
+    protected override void OnInitialized() { if (AuthState.IsAuthenticated) Nav.NavigateTo("/"); }
+    private async Task HandleLogin()
+    {
+        busy = true; errorMessage = null;
+        var (ok, err) = await Api.LoginAsync(loginModel);
+        busy = false;
+        if (ok) Nav.NavigateTo("/"); else errorMessage = err;
+    }
+    private async Task HandleRegister()
+    {
+        busy = true; errorMessage = null;
+        var (ok, err) = await Api.RegisterAsync(registerModel);
+        busy = false;
+        if (ok) Nav.NavigateTo("/"); else errorMessage = err;
+    }
+}

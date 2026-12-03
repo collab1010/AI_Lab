@@ -1,0 +1,20 @@
+﻿using System.Windows;
+
+namespace ConsoleApp1;
+
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void RunButton_Click(object sender, RoutedEventArgs e)
+    {
+        string value = ValueTextBox.Text.Trim();
+
+        ResultTextBox.Text = string.IsNullOrWhiteSpace(value)
+            ? "Please enter a value."
+            : $"You entered: {value}";
+    }
+}
