@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\TaskFlowSuite.Shared.targets" />
-</Project>

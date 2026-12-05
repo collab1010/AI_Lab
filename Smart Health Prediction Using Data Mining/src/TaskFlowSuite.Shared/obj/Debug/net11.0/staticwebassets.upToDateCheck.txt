@@ -1,2 +1,0 @@
-wwwroot\css\app.css
-C:\Users\tanmo\OneDrive\Documents\GitHub\AI_Lab\Smart Health Prediction Using Data Mining\src\TaskFlowSuite.Shared\wwwroot\css\app.css

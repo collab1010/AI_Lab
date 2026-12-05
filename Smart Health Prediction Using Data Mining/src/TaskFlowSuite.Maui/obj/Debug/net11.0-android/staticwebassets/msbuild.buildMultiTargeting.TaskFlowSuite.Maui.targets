@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\TaskFlowSuite.Maui.targets" />
-</Project>

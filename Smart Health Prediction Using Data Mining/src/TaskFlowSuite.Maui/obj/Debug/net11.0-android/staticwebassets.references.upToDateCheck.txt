@@ -1,1 +1,0 @@
-C:\Users\tanmo\OneDrive\Documents\GitHub\AI_Lab\Smart Health Prediction Using Data Mining\src\TaskFlowSuite.Shared\obj\Debug\net11.0\staticwebassets.build.json
